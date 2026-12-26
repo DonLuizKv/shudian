@@ -1,0 +1,47 @@
+# Shudian 书店
+
+Librería personal para registrar el anime y el manga que he visto o leído,
+con comentarios e historial de cambios. Sin cuentas, sin servidor y sin
+conexión: todo queda en el teléfono.
+
+Cada obra es un libro y cada colección es un estante.
+
+## Funciones
+
+En construcción (versión 1):
+
+- Fichas con título, tipo, estado, progreso, nota, comentarios y etiquetas.
+- Colecciones propias, búsqueda y filtros.
+- Historial por obra: ver cambios, añadir mensajes, restaurar valores.
+- Importar copias de seguridad de Mihon (`.tachibk`).
+- Exportar e importar todos los datos.
+- Temas Neón rosa, Marino y Papel.
+
+## Desarrollo
+
+Requisitos: Flutter 3.50 (Dart 3.14) y el SDK de Android.
+
+```powershell
+flutter pub get
+flutter analyze
+flutter test
+flutter run
+```
+
+La arquitectura y el modelo de datos están en
+[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+
+### Fuentes e icono
+
+Las fuentes van dentro de la app (SIL Open Font License, en
+`assets/fonts/licenses/`). Se generan desde Google Fonts con pesos fijos y
+solo caracteres latinos:
+
+```powershell
+python -m pip install --user fonttools
+python tool/assets/build_fonts.py
+python tool/assets/build_icons.py              # propuestas de icono en assets/branding/
+powershell -File tool/assets/preview_icons.ps1 # vista previa con máscara de lanzador
+```
+
+El carácter 书 del icono es el trazado de Noto Serif SC, no un dibujo.

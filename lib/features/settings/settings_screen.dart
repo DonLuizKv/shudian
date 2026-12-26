@@ -1,0 +1,82 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../../core/theme/shudian_themes.dart';
+import '../../core/theme/theme_provider.dart';
+
+class SettingsScreen extends ConsumerWidget {
+  const SettingsScreen({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final current = ref.watch(themeIdProvider);
+    return Scaffold(
+      appBar: AppBar(title: const Text('Ajustes')),
+      body: ListView(
+        children: [
+          const _SectionTitle('Tema'),
+          RadioGroup<ShudianThemeId>(
+            groupValue: current,
+            onChanged: (id) {
+              if (id != null) ref.read(themeIdProvider.notifier).select(id);
+            },
+            child: Column(
+              children: [
+                for (final id in ShudianThemeId.values)
+                  RadioListTile<ShudianThemeId>(
+                    value: id,
+                    title: Text(id.label),
+                    subtitle: Text(
+                      '${paletteOf(id).headingFont} · ${paletteOf(id).bodyFont}',
+                    ),
+                    secondary: _Swatch(paletteOf(id)),
+                  ),
+              ],
+            ),
+          ),
+          const Divider(),
+          ListTile(
+            title: const Text('Licencias'),
+            onTap: () =>
+                showLicensePage(context: context, applicationName: 'Shudian'),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _SectionTitle extends StatelessWidget {
+  const _SectionTitle(this.text);
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.fromLTRB(16, 16, 16, 4),
+    child: Text(text, style: Theme.of(context).textTheme.titleMedium),
+  );
+}
+
+/// The three colours of a theme in their 60/30/10 proportion.
+class _Swatch extends StatelessWidget {
+  const _Swatch(this.palette);
+
+  final ShudianPalette palette;
+
+  @override
+  Widget build(BuildContext context) => ClipRRect(
+    borderRadius: BorderRadius.circular(6),
+    child: SizedBox(
+      width: 40,
+      height: 40,
+      child: Row(
+        children: [
+          Expanded(flex: 6, child: ColoredBox(color: palette.background)),
+          Expanded(flex: 3, child: ColoredBox(color: palette.ink)),
+          Expanded(flex: 1, child: ColoredBox(color: palette.accent)),
+        ],
+      ),
+    ),
+  );
+}
