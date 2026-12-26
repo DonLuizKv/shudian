@@ -66,6 +66,22 @@ class ShudianPalette {
 
   /// Surfaces a little apart from the background (cards, fields, sheets).
   Color surface(double level) => Color.lerp(background, ink, level)!;
+
+  /// The palette inside a book page: the secondary colour is the paper and
+  /// the main one the text. There the accent is only a fill, never text:
+  /// on the page none of the accents has enough contrast for small text.
+  ShudianPalette forPage() => ShudianPalette(
+    id: id,
+    brightness: brightness == Brightness.dark
+        ? Brightness.light
+        : Brightness.dark,
+    background: ink,
+    ink: background,
+    accent: accent,
+    accentIsInk: false,
+    headingFont: headingFont,
+    bodyFont: bodyFont,
+  );
 }
 
 const _palettes = {
@@ -130,8 +146,13 @@ class ShudianPaletteExtension extends ThemeExtension<ShudianPaletteExtension> {
 /// Minimum size of anything that can be tapped.
 const double minTapTarget = 48;
 
-ThemeData buildTheme(ShudianThemeId id) {
-  final p = paletteOf(id);
+ThemeData buildTheme(ShudianThemeId id) => buildThemeFrom(paletteOf(id));
+
+/// Theme for what is drawn on a book page.
+ThemeData buildPageTheme(ShudianThemeId id) =>
+    buildThemeFrom(paletteOf(id).forPage());
+
+ThemeData buildThemeFrom(ShudianPalette p) {
   final scheme = ColorScheme(
     brightness: p.brightness,
     primary: p.accent,

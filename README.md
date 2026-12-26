@@ -45,3 +45,10 @@ powershell -File tool/assets/preview_icons.ps1 # vista previa con máscara de la
 ```
 
 El carácter 书 del icono es el trazado de Noto Serif SC, no un dibujo.
+
+Vista rápida de las pantallas, sin teléfono, con datos de ejemplo en los tres temas:
+
+```powershell
+flutter test tool/screens/screens_test.dart   # PNG en tool/.cache/screens/
+```
+
