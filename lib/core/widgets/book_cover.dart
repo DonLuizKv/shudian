@@ -51,6 +51,21 @@ class BookCover extends StatelessWidget {
     BorderRadius radius,
   ) {
     final text = style.textColor;
+    // Too small to read: only the colour and a band.
+    if (width < 64) {
+      return Container(
+        width: width,
+        height: height,
+        decoration: BoxDecoration(color: style.color, borderRadius: radius),
+        alignment: Alignment.topLeft,
+        padding: EdgeInsets.all(width * 0.14),
+        child: Container(
+          width: width * 0.4,
+          height: 2,
+          color: text.withValues(alpha: 0.5),
+        ),
+      );
+    }
     return Container(
       width: width,
       height: height,

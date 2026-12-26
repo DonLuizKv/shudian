@@ -8,7 +8,7 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter/widgets.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shudian/app.dart';
@@ -85,7 +85,13 @@ void main() {
       addTearDown(
         () => tester.runAsync(() async {
           await repo.close();
-          await dir.delete(recursive: true);
+          // Settings written under the fake clock may still hold a file;
+          // the system cleans its temporary folder anyway.
+          try {
+            await dir.delete(recursive: true);
+          } on FileSystemException {
+            // Left for the system.
+          }
         }),
       );
 
@@ -125,6 +131,19 @@ void main() {
       await tester.tap(find.bySemanticsLabel(RegExp('^Berserk')).first);
       await tester.pumpAndSettle();
       await shot('book');
+
+      // Back home, a search with results as a list, then the grid view.
+      await tester.pageBack();
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byType(TextField), 'a');
+      await tester.pumpAndSettle();
+      await shot('search');
+      await tester.enterText(find.byType(TextField), '');
+      await tester.tap(find.byTooltip('Vista'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Cuadrícula'));
+      await tester.pumpAndSettle();
+      await shot('grid');
     });
   }
 }

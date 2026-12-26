@@ -1,6 +1,6 @@
 import 'dart:io';
 
-import 'package:flutter/widgets.dart' show Size;
+import 'package:material_ui/material_ui.dart' show Size, TextField;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shudian/app.dart';
@@ -96,5 +96,26 @@ void main() {
       find.text('Aún no has escrito nada sobre esta obra.'),
       findsOneWidget,
     );
+  });
+
+  testWidgets('the search bar filters the library as I type', (tester) async {
+    await tester.runAsync(() async {
+      final repo = await LibraryRepository.open(dir);
+      await repo.createWork(kind: WorkKind.anime, title: 'Pokémon');
+      await repo.createWork(kind: WorkKind.anime, title: 'Mushishi');
+      await repo.close();
+    });
+    await pumpApp(tester);
+    expect(find.byType(BookSpine), findsNWidgets(2));
+
+    await tester.enterText(find.byType(TextField), 'pokemon');
+    await tester.pumpAndSettle();
+    expect(find.text('1 obra encontrada'), findsOneWidget);
+    expect(find.text('Pokémon'), findsOneWidget);
+    expect(find.text('Mushishi'), findsNothing);
+
+    await tester.enterText(find.byType(TextField), 'zzz');
+    await tester.pumpAndSettle();
+    expect(find.text('Nada coincide con la búsqueda.'), findsOneWidget);
   });
 }
