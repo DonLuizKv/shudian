@@ -1,15 +1,11 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../providers.dart';
 import 'shudian_themes.dart';
 
 /// The theme chosen in Ajustes.
-final themeIdProvider = NotifierProvider<ThemeIdNotifier, ShudianThemeId>(
-  ThemeIdNotifier.new,
+final themeIdProvider = Provider<ShudianThemeId>(
+  (ref) => ShudianThemeId.fromName(
+    ref.watch(settingsProvider.select((s) => s.theme)),
+  ),
 );
-
-class ThemeIdNotifier extends Notifier<ShudianThemeId> {
-  @override
-  ShudianThemeId build() => ShudianThemeId.neonPink;
-
-  void select(ShudianThemeId id) => state = id;
-}

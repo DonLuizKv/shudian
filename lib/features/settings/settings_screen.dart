@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/theme/shudian_themes.dart';
+import '../../core/providers.dart';
 import '../../core/theme/theme_provider.dart';
 
 class SettingsScreen extends ConsumerWidget {
@@ -18,7 +19,10 @@ class SettingsScreen extends ConsumerWidget {
           RadioGroup<ShudianThemeId>(
             groupValue: current,
             onChanged: (id) {
-              if (id != null) ref.read(themeIdProvider.notifier).select(id);
+              if (id == null) return;
+              ref
+                  .read(settingsProvider.notifier)
+                  .update((s) => s.copyWith(theme: id.name));
             },
             child: Column(
               children: [
@@ -33,6 +37,16 @@ class SettingsScreen extends ConsumerWidget {
                   ),
               ],
             ),
+          ),
+          const Divider(),
+          const _SectionTitle('Comodidad'),
+          SwitchListTile(
+            title: const Text('Animaciones'),
+            subtitle: const Text('Desactivadas, todo cambia al instante.'),
+            value: ref.watch(settingsProvider.select((s) => s.animations)),
+            onChanged: (on) => ref
+                .read(settingsProvider.notifier)
+                .update((s) => s.copyWith(animations: on)),
           ),
           const Divider(),
           ListTile(

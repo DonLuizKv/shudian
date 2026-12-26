@@ -53,9 +53,19 @@ Operaciones: `create`, `delete`, `set`, `add` y `remove` (listas),
 `restore` (con `restoredFrom`), `reread` y `note` (un mensaje añadido
 después a un cambio anterior).
 
-Orden de escritura: primero la línea del historial, después la biblioteca
-con archivo temporal y renombrado. Al abrir, si el historial va por delante
-del `seq` de la biblioteca, se reaplican las líneas pendientes.
+Orden de escritura: primero la línea del historial (con `flush` a disco),
+después, un momento más tarde, la biblioteca con archivo temporal y
+renombrado. Así una ráfaga de cambios escribe la biblioteca una sola vez, y
+la app la guarda al instante al pasar a segundo plano. Al abrir, si el
+historial va por delante del `seq` de la biblioteca, se reaplican las
+líneas pendientes, así una caída no pierde cambios.
+
+Una línea a medio escribir al final del historial se descarta al abrir.
+Una rotación interrumpida (bloque escrito, `history.jsonl` sin vaciar) se
+corrige quitando las líneas que ya están en el bloque.
+
+El formato del historial va ligado al esquema de la biblioteca: una
+migración de esquema transforma también los bloques si hace falta.
 
 ## Importación de Mihon
 
