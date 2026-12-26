@@ -49,6 +49,28 @@ Future<void> _seed(LibraryRepository repo) async {
     ('Haibane Renmei', WorkKind.anime, 13, WorkStatus.dropped),
   ];
   for (final (i, (title, kind, total, status)) in titles.indexed) {
+    if (title == 'Berserk') {
+      final work = await repo.createWork(
+        kind: kind,
+        title: title,
+        tags: ['seinen'],
+      );
+      await repo.updateWork(
+        work.copyWith(
+          status: status,
+          rating: 9,
+          collectionIds: [favs.id],
+          progress: Progress(current: 80, total: total, unit: kind.defaultUnit),
+        ),
+        message: 'Empiezo por fin',
+      );
+      await repo.addComment(work.id, 'El arco de la Edad de Oro es enorme.');
+      final now = repo.work(work.id)!;
+      await repo.updateWork(
+        now.copyWith(progress: now.progress.copyWith(current: 124)),
+      );
+      continue;
+    }
     await repo.createWork(
       kind: kind,
       title: title,
@@ -80,11 +102,15 @@ void main() {
         await _loadFonts();
         final repo = await LibraryRepository.open(dir);
         await _seed(repo);
+        // Loads the history index now: file reads do not finish under the
+        // fake clock of the test.
+        await repo.flush();
+        await repo.historyOf('');
         return repo;
       }))!;
       addTearDown(
         () => tester.runAsync(() async {
-          await repo.close();
+          // Not closed: writes started under the fake clock never finish.
           // Settings written under the fake clock may still hold a file;
           // the system cleans its temporary folder anyway.
           try {
@@ -128,13 +154,8 @@ void main() {
       }
 
       await shot('home');
-      await tester.tap(find.bySemanticsLabel(RegExp('^Berserk')).first);
-      await tester.pumpAndSettle();
-      await shot('book');
 
-      // Back home, a search with results as a list, then the grid view.
-      await tester.pageBack();
-      await tester.pumpAndSettle();
+      // A search with results as a list, then the grid view.
       await tester.enterText(find.byType(TextField), 'a');
       await tester.pumpAndSettle();
       await shot('search');
@@ -144,6 +165,20 @@ void main() {
       await tester.tap(find.text('Cuadrícula'));
       await tester.pumpAndSettle();
       await shot('grid');
+
+      // The open book, then its history. The history reads files, which
+      // needs real time, so it goes last.
+      await tester.tap(find.text('Berserk').first);
+      await tester.pumpAndSettle();
+      await shot('book');
+      await tester.tap(find.bySemanticsLabel('Historial'));
+      for (var i = 0; i < 10; i++) {
+        await tester.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 30)),
+        );
+        await tester.pump(const Duration(milliseconds: 50));
+      }
+      await shot('history');
     });
   }
 }

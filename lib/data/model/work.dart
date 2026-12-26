@@ -292,7 +292,7 @@ class Work {
     altTitles: altTitles ?? this.altTitles,
     status: status ?? this.status,
     progress: progress ?? this.progress,
-    rating: rating == keep ? this.rating : rating as double?,
+    rating: rating == keep ? this.rating : (rating as num?)?.toDouble(),
     tags: tags ?? this.tags,
     collectionIds: collectionIds ?? this.collectionIds,
     comments: comments ?? this.comments,

@@ -386,6 +386,23 @@ class LibraryRepository {
     return List.unmodifiable(_historyByWork![workId] ?? const []);
   }
 
+  /// Works no longer in the library, with the entry that removed them,
+  /// most recent first. Restoring that entry brings the work back.
+  Future<List<HistoryEntry>> deletedWorks() async {
+    await flush();
+    _historyByWork ??= await _loadHistoryIndex();
+    final result = <HistoryEntry>[];
+    for (final MapEntry(:key, :value) in _historyByWork!.entries) {
+      if (_library.works.containsKey(key)) continue;
+      final last = value.lastWhere(
+        (e) => e.op != HistoryOp.note,
+        orElse: () => value.last,
+      );
+      if (last.op == HistoryOp.delete) result.add(last);
+    }
+    return result..sort((a, b) => b.seq.compareTo(a.seq));
+  }
+
   /// The message of [entry], taking into account later notes.
   String? messageOf(HistoryEntry entry, List<HistoryEntry> history) {
     final notes = history.where(

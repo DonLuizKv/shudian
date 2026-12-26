@@ -6,6 +6,7 @@ import '../../features/book/book_screen.dart';
 import '../../features/collections/collections_screen.dart';
 import '../../features/editor/work_editor_screen.dart';
 import '../../features/home/home_screen.dart';
+import '../../features/settings/deleted_works_screen.dart';
 import '../../features/settings/settings_screen.dart';
 import '../motion.dart';
 import '../providers.dart';
@@ -43,6 +44,12 @@ final routerProvider = Provider<GoRouter>((ref) {
           GoRoute(
             path: 'settings',
             pageBuilder: (c, s) => page(c, s, const SettingsScreen()),
+            routes: [
+              GoRoute(
+                path: 'deleted',
+                pageBuilder: (c, s) => page(c, s, const DeletedWorksScreen()),
+              ),
+            ],
           ),
           GoRoute(
             path: 'collections',

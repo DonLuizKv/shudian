@@ -1,4 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/theme/shudian_themes.dart';
@@ -47,6 +48,14 @@ class SettingsScreen extends ConsumerWidget {
             onChanged: (on) => ref
                 .read(settingsProvider.notifier)
                 .update((s) => s.copyWith(animations: on)),
+          ),
+          const Divider(),
+          const _SectionTitle('Datos'),
+          ListTile(
+            leading: const Icon(Icons.restore_from_trash_outlined),
+            title: const Text('Obras eliminadas'),
+            subtitle: const Text('Recupéralas tal como estaban.'),
+            onTap: () => context.push('/settings/deleted'),
           ),
           const Divider(),
           ListTile(
