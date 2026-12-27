@@ -1,0 +1,148 @@
+// Schema of Mihon backups (.tachibk: this message, gzip-compressed).
+//
+// Transcribed field by field from the Kotlin models of Mihon v0.21.3, the
+// latest stable release when this was written:
+//   https://github.com/mihonapp/mihon/tree/v0.21.3/app/src/main/java/eu/kanade/tachiyomi/data/backup/models
+// Field numbers, names and types follow the @ProtoNumber annotations there.
+// Numbers that Mihon leaves commented out (1.x or abandoned values) are
+// reserved here too.
+//
+// kotlinx.serialization.protobuf writes Kotlin types like this, which is
+// what the types below follow:
+//   Long -> int64, Int -> int32 (plain varints), Float -> float,
+//   Boolean -> bool, String -> string, ByteArray -> bytes,
+//   enum -> its ordinal as a varint, List<T> -> repeated T (not packed),
+//   nullable -> optional (left out when null).
+//
+// Newer Mihon builds add fields (114 and up in BackupManga on main); they
+// are skipped when reading, so their backups still import.
+//
+// Regenerate the Dart classes with tool/proto/generate.ps1.
+
+syntax = "proto3";
+
+package mihon;
+
+message Backup {
+  repeated BackupManga backupManga = 1;
+  repeated BackupCategory backupCategories = 2;
+  reserved 100; // backupBrokenSources, legacy
+  repeated BackupSource backupSources = 101;
+  repeated BackupPreference backupPreferences = 104;
+  repeated BackupSourcePreferences backupSourcePreferences = 105;
+  repeated BackupExtensionStore backupExtensionStores = 106;
+}
+
+message BackupManga {
+  int64 source = 1;
+  string url = 2;
+  string title = 3;
+  optional string artist = 4;
+  optional string author = 5;
+  optional string description = 6;
+  repeated string genre = 7;
+  int32 status = 8;
+  optional string thumbnailUrl = 9;
+  reserved 10, 11, 12, 15; // 1.x values
+  int64 dateAdded = 13;
+  int32 viewer = 14;
+  repeated BackupChapter chapters = 16;
+  repeated int64 categories = 17 [packed = false];
+  repeated BackupTracking tracking = 18;
+  // Kotlin default true: a backup that leaves it out means "in the library".
+  optional bool favorite = 100;
+  int32 chapterFlags = 101;
+  reserved 102, 106, 109; // broken history, abandoned sync fields
+  optional int32 viewer_flags = 103;
+  repeated BackupHistory history = 104;
+  UpdateStrategy updateStrategy = 105;
+  optional int64 favoriteModifiedAt = 107;
+  repeated string excludedScanlators = 108;
+  string notes = 110;
+  bool initialized = 111;
+  bytes memo = 112;
+  int64 nextUpdate = 113;
+}
+
+enum UpdateStrategy {
+  ALWAYS_UPDATE = 0;
+  ONLY_FETCH_ONCE = 1;
+}
+
+message BackupChapter {
+  string url = 1;
+  string name = 2;
+  optional string scanlator = 3;
+  bool read = 4;
+  bool bookmark = 5;
+  int64 lastPageRead = 6;
+  int64 dateFetch = 7;
+  int64 dateUpload = 8;
+  float chapterNumber = 9;
+  int64 sourceOrder = 10;
+  reserved 11, 12; // abandoned sync fields
+  bytes memo = 13;
+}
+
+message BackupCategory {
+  string name = 1;
+  int64 order = 2;
+  int64 id = 3;
+  int64 flags = 100;
+}
+
+message BackupTracking {
+  int32 syncId = 1;
+  int64 libraryId = 2;
+  int32 mediaIdInt = 3;
+  string trackingUrl = 4;
+  string title = 5;
+  float lastChapterRead = 6;
+  int32 totalChapters = 7;
+  float score = 8;
+  int32 status = 9;
+  int64 startedReadingDate = 10;
+  int64 finishedReadingDate = 11;
+  bool private = 12;
+  int64 mediaId = 100;
+}
+
+message BackupHistory {
+  string url = 1;
+  int64 lastRead = 2;
+  int64 readDuration = 3;
+}
+
+message BackupSource {
+  string name = 1;
+  int64 sourceId = 2;
+}
+
+message BackupPreference {
+  string key = 1;
+  PreferenceValue value = 2;
+}
+
+// PreferenceValue is a sealed Kotlin class. kotlinx.serialization writes a
+// polymorphic value as its class name (1) and the encoded subclass (2).
+// Shudian does not read preferences; the value stays as raw bytes.
+message PreferenceValue {
+  string type = 1;
+  bytes value = 2;
+}
+
+message BackupSourcePreferences {
+  string sourceKey = 1;
+  repeated BackupPreference prefs = 2;
+}
+
+message BackupExtensionStore {
+  string indexUrl = 1;
+  string name = 2;
+  optional string badgeLabel = 3;
+  string contactWebsite = 4;
+  string signingKey = 5;
+  optional string contactDiscord = 6;
+  optional bool isLegacy = 7;
+  optional string extensionListUrl = 8;
+}

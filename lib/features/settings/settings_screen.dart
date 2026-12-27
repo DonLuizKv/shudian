@@ -5,6 +5,8 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/theme/shudian_themes.dart';
 import '../../core/providers.dart';
 import '../../core/theme/theme_provider.dart';
+import '../transfer/data_actions.dart';
+import 'cover_cache_tile.dart';
 
 class SettingsScreen extends ConsumerWidget {
   const SettingsScreen({super.key});
@@ -52,11 +54,36 @@ class SettingsScreen extends ConsumerWidget {
           const Divider(),
           const _SectionTitle('Datos'),
           ListTile(
+            leading: const Icon(Icons.download_outlined),
+            title: const Text('Importar copia de Mihon'),
+            subtitle: const Text('Archivo .tachibk. Verás los cambios antes.'),
+            onTap: () => importMihon(context, ref),
+          ),
+          ListTile(
+            leading: const Icon(Icons.save_alt),
+            title: const Text('Exportar mis datos'),
+            subtitle: const Text(
+              'Librería, historial y ajustes en un archivo.',
+            ),
+            onTap: () => exportData(context, ref),
+          ),
+          ListTile(
+            leading: const Icon(Icons.upload_file_outlined),
+            title: const Text('Importar mis datos'),
+            subtitle: const Text(
+              'Se fusiona con lo que tienes; avisa de conflictos.',
+            ),
+            onTap: () => importData(context, ref),
+          ),
+          ListTile(
             leading: const Icon(Icons.restore_from_trash_outlined),
             title: const Text('Obras eliminadas'),
             subtitle: const Text('Recupéralas tal como estaban.'),
             onTap: () => context.push('/settings/deleted'),
           ),
+          const Divider(),
+          const _SectionTitle('Portadas'),
+          const CoverCacheTile(),
           const Divider(),
           ListTile(
             title: const Text('Licencias'),

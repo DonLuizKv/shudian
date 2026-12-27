@@ -75,7 +75,7 @@ class _LecternBook extends ConsumerWidget {
               child: BookCover(
                 work: work,
                 width: 120,
-                image: ref.watch(coverImageProvider(work.cover.thumb)),
+                image: ref.watch(coverImageProvider(work.cover.url)),
               ),
             ),
           ),

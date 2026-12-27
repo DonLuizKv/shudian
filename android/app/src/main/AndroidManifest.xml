@@ -1,6 +1,8 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Cover thumbnails and update checks. -->
+    <uses-permission android:name="android.permission.INTERNET" />
     <application
-        android:label="shudian"
+        android:label="Shudian"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity

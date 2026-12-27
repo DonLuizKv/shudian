@@ -124,11 +124,7 @@ class _WorkEditorScreenState extends ConsumerState<WorkEditorScreen> {
                 (id) => !original.collectionIds.contains(id),
               ),
             ],
-            cover: Cover(
-              url: url.isEmpty ? null : url,
-              // A new address needs a new thumbnail.
-              thumb: url == original.cover.url ? original.cover.thumb : null,
-            ),
+            cover: Cover(url: url.isEmpty ? null : url),
           ),
           message: message,
         );

@@ -24,7 +24,7 @@ Work _full() => Work(
   tags: ['seinen', 'fantasía oscura'],
   collectionIds: ['c1'],
   comments: [Comment(id: 'k1', text: 'Eclipse.', createdAt: _date)],
-  cover: const Cover(url: 'https://example.com/b.jpg', thumb: 'abc'),
+  cover: const Cover(url: 'https://example.com/b.jpg'),
   relations: const [Relation(workId: 'w2', type: RelationType.adaptation)],
   rereads: [Reread(id: 'r1', startedAt: _date)],
   externalRefs: const [ExternalRef(provider: 'mihon', key: '123:/manga/1')],

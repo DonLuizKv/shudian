@@ -50,7 +50,7 @@ class _WorkRow extends ConsumerWidget {
               child: BookCover(
                 work: work,
                 width: 44,
-                image: ref.watch(coverImageProvider(work.cover.thumb)),
+                image: ref.watch(coverImageProvider(work.cover.url)),
               ),
             ),
             const SizedBox(width: 14),
@@ -125,11 +125,12 @@ class WorkGridView extends ConsumerWidget {
                       child: BookCover(
                         work: work,
                         width: box.maxWidth,
-                        image: ref.watch(coverImageProvider(work.cover.thumb)),
+                        image: ref.watch(coverImageProvider(work.cover.url)),
                       ),
                     ),
                     // A composed cover already shows the title.
-                    if (work.cover.thumb != null) ...[
+                    if (ref.watch(coverImageProvider(work.cover.url)) !=
+                        null) ...[
                       const SizedBox(height: 4),
                       Text(
                         work.title,

@@ -135,28 +135,24 @@ class ExternalRef {
   int get hashCode => Object.hash(provider, key);
 }
 
-/// The cover: its address and the hash of the small WebP thumbnail.
+/// The cover: its address. The small WebP thumbnail lives in the cover
+/// cache, found by this address, so it never enters the history.
 class Cover {
-  const Cover({this.url, this.thumb});
+  const Cover({this.url});
 
   final String? url;
 
-  /// SHA-256 of the thumbnail file in the cover cache.
-  final String? thumb;
+  bool get isEmpty => url == null;
 
-  bool get isEmpty => url == null && thumb == null;
+  Json toJson() => {'url': ?url};
 
-  Json toJson() => {'url': ?url, 'thumb': ?thumb};
-
-  factory Cover.fromJson(Json json) =>
-      Cover(url: json['url'] as String?, thumb: json['thumb'] as String?);
+  factory Cover.fromJson(Json json) => Cover(url: json['url'] as String?);
 
   @override
-  bool operator ==(Object other) =>
-      other is Cover && other.url == url && other.thumb == thumb;
+  bool operator ==(Object other) => other is Cover && other.url == url;
 
   @override
-  int get hashCode => Object.hash(url, thumb);
+  int get hashCode => url.hashCode;
 }
 
 /// A work: the card of one anime or manga.

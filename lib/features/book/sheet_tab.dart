@@ -179,7 +179,7 @@ class _SheetTabState extends ConsumerState<SheetTab> {
                 child: BookCover(
                   work: work,
                   width: 112,
-                  image: ref.watch(coverImageProvider(work.cover.thumb)),
+                  image: ref.watch(coverImageProvider(work.cover.url)),
                 ),
               ),
             ),

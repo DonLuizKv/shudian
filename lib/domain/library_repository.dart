@@ -1,15 +1,18 @@
 import 'dart:async';
 import 'dart:io';
 
+import '../data/backup/shudian_export.dart';
 import '../data/changes.dart';
 import '../data/ids.dart';
 import '../data/model/collection.dart';
 import '../data/model/enums.dart';
 import '../data/model/history_entry.dart';
 import '../data/model/library.dart';
+import '../data/model/settings.dart';
 import '../data/model/work.dart';
 import '../data/storage/history_log.dart';
 import '../data/storage/library_store.dart';
+import 'import_changes.dart';
 
 /// The only way the app changes the library.
 ///
@@ -374,6 +377,95 @@ class LibraryRepository {
       ),
     ];
     return commit(entries);
+  }
+
+  // Export and restore.
+
+  /// Nothing recorded yet: a fresh install.
+  bool get isEmpty => _library.seq == 0;
+
+  /// Everything, to save it in a file.
+  Future<ShudianExport> exportData({Settings? settings}) async {
+    await flush();
+    return ShudianExport(
+      library: _library,
+      history: await _history.readAll(),
+      exportedAt: _clock().toUtc(),
+      settings: settings,
+    );
+  }
+
+  /// Puts an export in an empty library as it was, history included. If
+  /// its history does not match its library, only the cards are brought,
+  /// as one import.
+  Future<void> restoreAll(ShudianExport export) async {
+    if (!isEmpty) throw StateError('La librería no está vacía');
+    final history = export.history;
+    var consistent = history.isNotEmpty;
+    for (var i = 0; i < history.length && consistent; i++) {
+      consistent = history[i].seq == i + 1;
+    }
+    consistent = consistent && history.last.seq == export.library.seq;
+    if (!consistent) {
+      await applyImport(
+        ImportChanges(
+          newCollections: export.library.collections.values.toList(),
+          newWorks: export.library.works.values.toList(),
+        ),
+        message: 'Restaurado de una exportación',
+      );
+      return;
+    }
+    await _enqueue(() async {
+      await _history.append(history);
+      _library = export.library;
+      _historyByWork = null;
+      await _store.save(_library);
+      _changes.add(_library);
+    });
+  }
+
+  // History.
+
+  /// Records an import as one change: new shelves, new works and updated
+  /// works, all with [message].
+  Future<List<HistoryEntry>> applyImport(
+    ImportChanges changes, {
+    required String message,
+  }) {
+    final epoch = DateTime.fromMillisecondsSinceEpoch(0, isUtc: true);
+    final entries = <HistoryEntry>[
+      for (final c in changes.newCollections)
+        HistoryEntry(
+          seq: 0,
+          at: epoch,
+          op: HistoryOp.create,
+          collection: c.id,
+          newValue: c.toJson(),
+        ),
+      for (final w in changes.newWorks)
+        HistoryEntry(
+          seq: 0,
+          at: epoch,
+          op: HistoryOp.create,
+          work: w.id,
+          newValue: _validate(w).toJson(),
+        ),
+      for (final w in changes.updatedWorks)
+        ...diffWork(_require(w.id), _validate(w)),
+      for (final c in changes.updatedCollections)
+        if (_library.collections[c.id] case final old? when old.name != c.name)
+          HistoryEntry(
+            seq: 0,
+            at: epoch,
+            op: HistoryOp.set,
+            collection: c.id,
+            field: 'name',
+            oldValue: old.name,
+            newValue: c.name,
+          ),
+    ];
+    return commit(entries, message: message);
   }
 
   // History.

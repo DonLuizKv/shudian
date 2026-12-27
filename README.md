@@ -46,6 +46,17 @@ powershell -File tool/assets/preview_icons.ps1 # vista previa con máscara de la
 
 El carácter 书 del icono es el trazado de Noto Serif SC, no un dibujo.
 
+### Esquema de Mihon
+
+`proto/mihon_backup.proto` sigue los modelos de Mihon v0.21.3. Para regenerar
+las clases Dart (se suben al repositorio, compilar no necesita `protoc`):
+
+```powershell
+dart pub global activate protoc_plugin
+powershell -File tool/proto/generate.ps1   # usa protoc del PATH o de tool/.cache/protoc
+```
+
+
 Vista rápida de las pantallas, sin teléfono, con datos de ejemplo en los tres temas:
 
 ```powershell

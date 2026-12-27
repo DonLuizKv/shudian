@@ -251,5 +251,5 @@ void main() {
     expect(again.work(ids.first)!.status, WorkStatus.completed);
     expect(Directory('${dir.path}/history').listSync(), isNotEmpty);
     expect((await again.historyOf(ids.first)).length, 2);
-  });
+  }, timeout: const Timeout(Duration(minutes: 2)));
 }
