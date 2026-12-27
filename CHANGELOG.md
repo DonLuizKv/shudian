@@ -3,6 +3,12 @@
 Cambios de Shudian visibles para quien la usa. Formato
 [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 
+## [2.0.0] - 2026-12-26
+
+### Cambiado
+
+- Mejoras y correcciones.
+
 ## [1.0.0] - 2026-12-26
 
 Primera versión: anime y manga.

@@ -3,7 +3,7 @@ description: "Shudian (书店): librería personal de anime y manga, sin conexi�
 publish_to: 'none'
 
 # Versioner edits this line on each release (version+build number).
-version: 1.0.0+1
+version: 2.0.0+2
 
 environment:
   sdk: ^3.14.0
