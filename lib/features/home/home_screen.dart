@@ -9,6 +9,7 @@ import '../../domain/shelves.dart';
 import '../search/search_bar.dart';
 import '../search/search_state.dart';
 import '../search/work_results.dart';
+import '../updates/update_notice.dart';
 import 'lectern.dart';
 import 'shelf_row.dart';
 
@@ -113,7 +114,12 @@ class HomeScreen extends ConsumerWidget {
         icon: const Icon(Icons.add),
         label: const Text('Añadir'),
       ),
-      body: body,
+      body: Column(
+        children: [
+          const UpdateBanner(),
+          Expanded(child: body),
+        ],
+      ),
     );
   }
 }

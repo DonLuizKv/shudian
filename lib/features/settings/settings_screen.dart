@@ -3,9 +3,11 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/theme/shudian_themes.dart';
+import '../../core/config/app_config.dart';
 import '../../core/providers.dart';
 import '../../core/theme/theme_provider.dart';
 import '../transfer/data_actions.dart';
+import '../updates/update_notice.dart';
 import 'cover_cache_tile.dart';
 
 class SettingsScreen extends ConsumerWidget {
@@ -85,10 +87,16 @@ class SettingsScreen extends ConsumerWidget {
           const _SectionTitle('Portadas'),
           const CoverCacheTile(),
           const Divider(),
+          const _SectionTitle('Actualizaciones'),
+          const UpdateSettingsTile(),
+          const Divider(),
           ListTile(
             title: const Text('Licencias'),
-            onTap: () =>
-                showLicensePage(context: context, applicationName: 'Shudian'),
+            onTap: () => showLicensePage(
+              context: context,
+              applicationName: 'Shudian',
+              applicationVersion: appVersion,
+            ),
           ),
         ],
       ),
