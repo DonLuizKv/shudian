@@ -15,6 +15,13 @@ En construcción (versión 1):
 - Exportar e importar todos los datos.
 - Temas Neón rosa, Marino y Papel.
 
+## Instalar
+
+Descarga `shudian-vX.Y.Z.apk` de la última versión en las releases de
+[DonLuizKv/shudian-releases](https://github.com/DonLuizKv/shudian-releases/releases/latest)
+y ábrelo en el teléfono. Desde la 1.0.0 la app avisa de las versiones nuevas y
+las instala desde Ajustes → Actualizaciones; tus datos no se tocan.
+
 ## Desarrollo
 
 Requisitos: Flutter 3.50 (Dart 3.14) y el SDK de Android.
@@ -60,3 +67,22 @@ Vista rápida de las pantallas, sin teléfono, con datos de ejemplo en los tres 
 ```powershell
 flutter test tool/screens/screens_test.dart   # PNG en tool/.cache/screens/
 ```
+
+## Publicar una versión
+
+Con [Versioner](../Versioner) (`Versioner/projects/shudian.yaml`):
+
+```powershell
+versioner release shudian patch --dry-run
+versioner release shudian patch      # o minor, major, x.y.z
+```
+
+Las notas salen de la sección `## [X.Y.Z]` de [CHANGELOG.md](CHANGELOG.md):
+solo funciones, correcciones y problemas conocidos. El APK de release se firma
+con la llave de `~/.shudian-signing/keystore.properties`, fuera del repositorio;
+sin ella la compilación de release falla. Guarda una copia: sin la misma llave,
+la app instalada no puede actualizarse.
+
+El icono sale de `assets/branding/icon_shu_*` con
+`python tool/assets/build_android_icon.py` y
+`powershell -File tool/assets/render_legacy_icons.ps1`.
