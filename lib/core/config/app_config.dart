@@ -3,6 +3,6 @@
 const String appVersion = '1.0.0';
 
 /// Public repository whose GitHub releases carry the APK and `latest.json`
-/// (Versioner's `releaseRepo` in Versioner/projects/shudian.yaml). The code
-/// repository is private, and installed apps cannot read private releases.
-const String updatesRepo = 'DonLuizKv/shudian-releases';
+/// (the `repo` of Versioner/projects/shudian.yaml). It must stay public:
+/// installed apps cannot read the releases of a private one.
+const String updatesRepo = 'DonLuizKv/shudian';

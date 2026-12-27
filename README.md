@@ -17,9 +17,8 @@ En construcción (versión 1):
 
 ## Instalar
 
-Descarga `shudian-vX.Y.Z.apk` de la última versión en las releases de
-[DonLuizKv/shudian-releases](https://github.com/DonLuizKv/shudian-releases/releases/latest)
-y ábrelo en el teléfono. Desde la 1.0.0 la app avisa de las versiones nuevas y
+Descarga `shudian-vX.Y.Z.apk` de la
+[última versión](https://github.com/DonLuizKv/shudian/releases/latest) y ábrelo en el teléfono. Desde la 1.0.0 la app avisa de las versiones nuevas y
 las instala desde Ajustes → Actualizaciones; tus datos no se tocan.
 
 ## Desarrollo
